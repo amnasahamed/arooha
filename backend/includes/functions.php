@@ -86,7 +86,7 @@ function getJsonInput() {
 /**
  * Upload file handler
  */
-function uploadFile($file, $type = 'image') {
+function uploadFile($file, $type = 'image', $section = null) {
     if (!isset($file) || $file['error'] !== UPLOAD_ERR_OK) {
         return ['success' => false, 'error' => 'File upload error'];
     }
@@ -100,6 +100,18 @@ function uploadFile($file, $type = 'image') {
     $allowedTypes = $type === 'video' ? ALLOWED_VIDEO_TYPES : ALLOWED_IMAGE_TYPES;
     if (!in_array($file['type'], $allowedTypes)) {
         return ['success' => false, 'error' => 'Invalid file type'];
+    }
+
+    // Validate image dimensions
+    if ($type === 'image' && $section) {
+        $dimensions = require BASE_PATH . '/config/image_dimensions.php';
+        if (isset($dimensions[$section])) {
+            $required = $dimensions[$section];
+            list($width, $height) = getimagesize($file['tmp_name']);
+            if ($width != $required['width'] || $height != $required['height']) {
+                return ['success' => false, 'error' => "Invalid image dimensions for {$section}. Required: {$required['width']}x{$required['height']}px."];
+            }
+        }
     }
 
     // Generate unique filename

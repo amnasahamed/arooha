@@ -11,7 +11,7 @@ $prefix = $dbConfig['prefix'];
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['image'])) {
-    $upload = uploadFile($_FILES['image'], 'image');
+    $upload = uploadFile($_FILES['image'], 'image', $_POST['section'] ?? null);
     if ($upload['success']) {
         $data = [
             'title' => sanitize($_POST['title'] ?? 'Slider Image'),
@@ -78,9 +78,11 @@ $slides = db()->fetchAll("SELECT * FROM {$prefix}home_slides ORDER BY display_or
         <div class="card">
             <h2>Add New Slide</h2>
             <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="section" value="slider">
                 <div class="form-group">
                     <label>Image File *</label>
                     <input type="file" name="image" accept="image/*" required>
+                    <p class="help-text">Required dimensions: 270x400px</p>
                 </div>
                 <div class="form-group">
                     <label>Title</label>

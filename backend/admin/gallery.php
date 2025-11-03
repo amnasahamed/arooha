@@ -11,7 +11,7 @@ $prefix = $dbConfig['prefix'];
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['image'])) {
-    $upload = uploadFile($_FILES['image'], 'image');
+    $upload = uploadFile($_FILES['image'], 'image', $_POST['section'] ?? null);
     if ($upload['success']) {
         $data = [
             'title' => sanitize($_POST['title'] ?? 'Gallery Image'),
@@ -76,9 +76,11 @@ $images = db()->fetchAll("SELECT * FROM {$prefix}gallery ORDER BY created_at DES
         <div class="card">
             <h2>Upload New Image</h2>
             <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="section" value="gallery">
                 <div class="form-group">
                     <label>Image File *</label>
                     <input type="file" name="image" accept="image/*" required>
+                    <p class="help-text">Required dimensions: 800x600px</p>
                 </div>
                 <div class="form-group">
                     <label>Title</label>

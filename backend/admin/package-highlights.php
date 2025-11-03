@@ -25,7 +25,7 @@ if (!$package) {
 
 // Handle image upload
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['image'])) {
-    $upload = uploadFile($_FILES['image'], 'image');
+    $upload = uploadFile($_FILES['image'], 'image', $_POST['section'] ?? null);
     if ($upload['success']) {
         $data = [
             'package_id' => $packageId,
@@ -105,9 +105,11 @@ $highlights = db()->fetchAll("SELECT * FROM {$prefix}package_highlight_images WH
         <div class="card">
             <h2>Add Highlight Image</h2>
             <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="section" value="highlights">
                 <div class="form-group">
                     <label>Image File *</label>
                     <input type="file" name="image" accept="image/*" required>
+                    <p class="help-text">Required dimensions: 270x270px</p>
                 </div>
                 <div class="form-group">
                     <label>Caption (Optional)</label>

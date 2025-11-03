@@ -11,7 +11,7 @@ $prefix = $dbConfig['prefix'];
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['image'])) {
-    $upload = uploadFile($_FILES['image'], 'image');
+    $upload = uploadFile($_FILES['image'], 'image', $_POST['section'] ?? null);
     if ($upload['success']) {
         $data = [
             'name' => sanitize($_POST['name']),
@@ -106,6 +106,8 @@ $testimonials = db()->fetchAll("SELECT * FROM {$prefix}testimonials ORDER BY cre
                 <div class="form-group">
                     <label>Customer Photo *</label>
                     <input type="file" name="image" accept="image/*" required>
+                    <input type="hidden" name="section" value="reviews">
+                    <p class="help-text">Required dimensions: 100x100px</p>
                 </div>
                 <button type="submit" class="btn">Add Testimonial</button>
             </form>

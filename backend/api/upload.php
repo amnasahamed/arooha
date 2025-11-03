@@ -24,12 +24,13 @@ if (!isset($_FILES['file'])) {
 }
 
 $type = $_POST['type'] ?? 'image';
+$section = $_POST['section'] ?? null;
 
 if (!in_array($type, ['image', 'video'])) {
     errorResponse('Invalid file type');
 }
 
-$upload = uploadFile($_FILES['file'], $type);
+$upload = uploadFile($_FILES['file'], $type, $section);
 
 if ($upload['success']) {
     successResponse($upload, 'File uploaded successfully');
