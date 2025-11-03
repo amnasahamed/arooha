@@ -1,0 +1,15 @@
+<?php
+/**
+ * Database Configuration
+ * Update these values with your Plesk database credentials
+ */
+
+return [
+    'host' => 'localhost',  // Usually localhost in Plesk
+    'database' => 'travelshop_db',  // Your database name from Plesk
+    'username' => 'your_db_user',  // Database username from Plesk
+    'password' => 'your_db_password',  // Database password from Plesk
+    'charset' => 'utf8mb4',
+    'collation' => 'utf8mb4_unicode_ci',
+    'prefix' => 'ts_'  // Table prefix
+];

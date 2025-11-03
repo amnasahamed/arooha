@@ -1,0 +1,56 @@
+# .htaccess for Plesk PHP Backend
+# Enable rewrite engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /backend/
+
+    # Allow access to uploads directory
+    RewriteRule ^uploads/ - [L]
+
+    # Redirect to HTTPS (uncomment in production)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # API routing
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^api/(.*)$ api/$1.php [L,QSA]
+
+    # Admin routing
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^admin$ admin/index.php [L]
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "(\.env|database\.php|email\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Set default file types
+<IfModule mod_mime.c>
+    AddType application/json .json
+    AddType video/mp4 .mp4
+    AddType video/webm .webm
+</IfModule>
+
+# Enable GZIP compression for better performance
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/json application/javascript
+</IfModule>
+
+# Set upload limits (adjust as needed)
+php_value upload_max_filesize 50M
+php_value post_max_size 50M
+php_value max_execution_time 300
+php_value max_input_time 300
